@@ -1,0 +1,293 @@
+\documentclass[aspectratio=169]{beamer}
+
+% Pacotes essenciais
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazilian]{babel}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+% Fonte moderna Roboto
+\usepackage[sfdefault]{roboto}
+\usepackage[T1]{fontenc}
+
+% Definição das cores
+\definecolor{vermelhoPrincipal}{HTML}{b11116}
+\definecolor{azulComplementar}{HTML}{3a5461}
+\definecolor{brancoFundo}{HTML}{FFFFFF}
+
+% Configuração do tema
+\usetheme{Madrid}
+\usecolortheme{default}
+
+% Cores personalizadas - texto sempre em preto
+\setbeamercolor{structure}{fg=black}
+\setbeamercolor{palette primary}{bg=vermelhoPrincipal,fg=white}
+\setbeamercolor{palette secondary}{bg=azulComplementar,fg=white}
+\setbeamercolor{palette tertiary}{bg=vermelhoPrincipal,fg=white}
+\setbeamercolor{palette quaternary}{bg=azulComplementar,fg=white}
+\setbeamercolor{frametitle}{bg=vermelhoPrincipal,fg=white}
+\setbeamercolor{background canvas}{bg=brancoFundo}
+\setbeamercolor{title}{fg=black}
+\setbeamercolor{subtitle}{fg=azulComplementar}
+\setbeamercolor{author}{fg=black}
+\setbeamercolor{date}{fg=black}
+\setbeamercolor{itemize item}{fg=black}
+\setbeamercolor{itemize subitem}{fg=black}
+\setbeamercolor{enumerate item}{fg=black}
+\setbeamercolor{block title}{bg=vermelhoPrincipal,fg=white}
+\setbeamercolor{block body}{bg=vermelhoPrincipal!10,fg=black}
+\setbeamercolor{normal text}{fg=white}
+
+% Configurar fonte dos itemize
+\setbeamerfont{itemize/enumerate body}{size=\scriptsize}
+\setbeamerfont{itemize/enumerate subbody}{size=\scriptsize}
+
+% Marcadores modernos e minimalistas
+\setbeamertemplate{itemize item}{\raisebox{0.2ex}{\rule{0.6ex}{0.6ex}}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.3ex}{\rule{0.4ex}{0.4ex}}}
+\setbeamertemplate{itemize subsubitem}{\raisebox{0.35ex}{\rule{0.3ex}{0.3ex}}}
+\setbeamertemplate{enumerate items}[square]
+
+% Transições suaves
+\setbeamercovered{transparent}
+
+% Remover símbolos de navegação
+\setbeamertemplate{navigation symbols}{}
+
+% Customizar o cabeçalho com barra vermelha e logo
+\setbeamertemplate{headline}{
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.6cm,dp=0.15cm,leftskip=0.2cm,rightskip=0.4cm]{palette primary}
+    \raisebox{-0.05cm}{\includegraphics[height=0.45cm]{imgs/base/fatec-rgt.png}}
+    \hfill
+    \raisebox{-0.18cm}{\includegraphics[height=0.85cm]{imgs/base/governo-sp-secretaria-logo.png}}
+    \hspace{0.2cm}
+    \raisebox{-0.08cm}{\includegraphics[height=0.6cm]{imgs/base/cps-logo.png}}
+  \end{beamercolorbox}
+}
+% Remover sombras dos blocks
+\setbeamertemplate{blocks}[default]
+\setbeamertemplate{itemize/enumerate body begin}{\scriptsize}
+\setbeamertemplate{itemize/enumerate subbody begin}{\scriptsize}
+% Customizar o rodapé
+\setbeamertemplate{footline}{
+  \begin{beamercolorbox}[wd=\paperwidth,ht=0.4cm,dp=0.2cm,leftskip=0.3cm,rightskip=0.3cm]{palette secondary}
+    \usebeamerfont{footline}
+    \insertshortauthor \hfill \hfill {\fontsize{5}{6}\selectfont\insertshorttitle} \hfill \hfill \insertframenumber/\inserttotalframenumber
+  \end{beamercolorbox}
+}
+
+% Customizar título do frame
+\setbeamertemplate{frametitle}{
+  \vspace{0.3cm}
+  \textcolor{white}{\insertframetitle}
+  \vspace{0.1cm}
+}
+
+% Informações da apresentação
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{imgs/bubatag/AGENDA.jpg}%
+}
+\title{Plataforma IoT de Monitoramento para Criação de Bubalinos}
+\subtitle{}
+\author[DSM]{Fukunaga, A.; Hatzman, C.; De Lima, L.  Goreri, J.; Souza, V.;}
+\institute{Desenvolvimento de Software Multiplataforma\\FATEC Registro}
+\date{\today}
+
+\begin{document}
+
+% Slide de título moderno
+\begin{frame}
+  \vspace{0.8cm}
+  \begin{center}
+    \begin{tikzpicture}
+      % Linha decorativa superior
+      \draw[vermelhoPrincipal, line width=2pt] (-4,0) -- (4,0);
+    \end{tikzpicture}
+    
+    \vspace{0.4cm}
+    
+    {\normalsize\bfseries\inserttitle}\par
+    
+    \vspace{0.2cm}
+    
+    {\tiny\insertauthor}\par
+    
+    \vspace{0.1cm}
+    
+    {\small\textcolor{azulComplementar}{\insertsubtitle}}\par
+    
+    \vspace{0.5cm}
+    
+    \begin{tikzpicture}
+      % Linha decorativa inferior
+      \draw[azulComplementar, line width=1.5pt] (-2.5,0) -- (2.5,0);
+    \end{tikzpicture}
+    
+    \vspace{0.3cm}
+    
+    {\scriptsize\insertinstitute}\par
+    
+    \vspace{0.01cm}
+    
+    {\tiny\textcolor{white}{\insertdate}}\par
+  \end{center}
+\end{frame}
+
+% Slide de agenda
+
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{imgs/bubatag/AGENDA.jpg}%
+}
+\begin{frame}[b]{Agenda}
+  \begin{itemize}
+    \item Pitch
+    \item Problematização
+    \item Estado da Arte
+    \item Objetivo
+    \item Ferramental
+    \item Metodologia
+    \item Apresentação prática
+  \end{itemize}
+  
+  \vfill
+  
+  \hfill{\scriptsize \textbf{Duração:} 10 a 11 min.}
+\end{frame}
+
+\section{Pitch}
+{
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{imgs/bubatag/CONCEITO.jpg}%
+}
+\begin{frame}[b]{Pitch}
+  
+  \vfill
+  
+  {\fontsize{4}{5}\selectfont\textit{}\hfill\textcolor{white}{Imagem: Logo do projeto Bubatag}}
+\end{frame}
+}
+
+\section{Problematização}
+
+{
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{imgs/bubatag/PROBLEMATIZAÇÃO.jpg}%
+}
+\begin{frame}[b]{Problematização}
+ 
+  
+  \vfill
+  
+  {\fontsize{4}{5}\selectfont\textit{}\hfill\textcolor{white}{Imagem: Grafíco da criação de bubalinos do estado de São Paulo}}
+\end{frame}
+}
+
+\section{Estado da Arte}
+
+\begin{frame}[t]{Estado da Arte}
+  \scriptsize
+  
+  Análise de \textbf{soluções existentes} no mercado, comparação de \textbf{tecnologias} e abordagens, identificação de \textbf{gaps} e oportunidades, referências bibliográficas e \textbf{trabalhos relacionados}, tendências e \textbf{inovações} na área.
+  
+  \vspace{0.3cm}
+  
+  \begin{table}
+    \centering
+    \tiny
+    \begin{tabular}{|p{2.5cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|p{1.5cm}|}
+      \hline
+      \textbf{Título/Autores} & \textbf{Objetivo} & \textbf{Método} & \textbf{Resultados} & \textbf{Limitações} & \textbf{Gap} \\
+      \hline
+      Sistema IoT de Baixo Custo (Maroto-Molina et al., 2019) & Sistema IoT de baixo custo focado estritamente na geolocalização & Limitação na transmissão de dados via Rede & Redução nos custos por animal & Focado apenas em localização,nenhum sensor fisiológico, temperatura e de frequência & Dificuldade em rastrear animais isolados \\
+      \hline
+      Tecnologias de Colares para Vacas Leiteiras (Lamanna et al., 2024) & Validar diferença fisiológica ao estresse térmico entre Vacas e Búfalos & Limitação no monitoramento de parâmetros alimentares específicos & Diagnóstico comportamental e reprodutivo precoce Deteccção antecipada de doenças & Coleta de dados de forma manual e não através de um sistema IoT & Não consegue transformar dados isolados em uma decisão automática \\
+      \hline
+      Monitoramento de Saúde de Búfalos (Dulari et al., 2023) & Apresentar um protótipo de um sistema IoT para monitoramento de saúde especificamente de búfalos & Limitação no processamento e autonomia de energia(Hardware e Algoritmo) & Manejo sanitário e reprodutivo de precisão para bufálos & Validação em campo é limita e não é testada em rebanho a longo prazo & Não funciona sem internet estável \\
+      \hline
+    \end{tabular}
+  \end{table}
+\end{frame}
+
+\section{Objetivo}
+
+{
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{imgs/bubatag/OBJETIVO.jpg}%
+}
+\begin{frame}[b]{Objetivo}
+  \begin{itemize}
+    \item \parbox{0.60\textwidth}{\textbf{Objetivo geral}: Implementar um protocolo de aquisição
+de dados de \\ geolocalização, garantindo a
+rastreabilidade individual dos animais.}
+    \item \parbox{0.60\textwidth}{\textbf{Objetivos específicos}:}
+    \begin{itemize}
+      \item \parbox{0.55\textwidth}{Desenvolver funcionalidade de monitoramento de temperatura.}
+      \item \parbox{0.55\textwidth}{Desenvolver funcionalidade de monitoramento de batimentos \\ cardíacos.}
+      \item \parbox{0.55\textwidth}{Implementar recurso de coleira inteligente com ESP32.}
+    \end{itemize}
+    \item \parbox{0.60\textwidth}{Redução de fugas e melhor bem-estar animal.}
+  \end{itemize}
+  
+  \vfill
+  
+  {\fontsize{4}{5}\selectfont\textit{}\hfill\textcolor{white}{Imagem:imagem IA gerada pelo chatGPT}}
+\end{frame}
+}
+
+\section{Ferramental}
+
+{
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{imgs/bubatag/ferramentas.png}%
+}
+\begin{frame}[b]{Ferramental}
+ 
+  
+  \vfill
+  
+  {\fontsize{4}{5}\selectfont\textit{}\hfill\textcolor{white}{Imagem: Ferramentas usadas no desenvolvimento do projeto}}
+\end{frame}
+}
+
+\section{Metodologia}
+
+{
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{imgs/bubatag/metodologia.png}%
+}
+\begin{frame}[t]{Metodologia}
+
+
+\end{frame}
+}
+
+\section{Apresentação Prática}
+
+{
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{imgs/bubatag/pratica.png}%
+}
+\begin{frame}[b]{Apresentação Prática}
+  
+  \vfill
+  
+  {\fontsize{4}{5}\selectfont\textit{}\hfill\textcolor{white}{Imagem: Mockups representando o sistema mobile e web.}}
+\end{frame}
+}
+
+
+
+% Slide Informações Gerais (clone)
+{
+\usebackgroundtemplate{%
+  \includegraphics[width=\paperwidth,height=\paperheight]{imgs/bubatag/CONCEITO.jpg}%
+}
+\begin{frame}[b]{}
+  \vspace{0.2cm}
+  
+  \vfill
+\end{frame}
+}
+
+\end{document}
